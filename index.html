@@ -1067,7 +1067,7 @@
 
     slides.forEach((s, i) => {
       s.addEventListener("click", () => {
-        if (Date.now() - suppressClickAt < 500) return;
+        if (Date.now() - suppressClickAt < 350) return;
         openLb(i);
       });
     });
