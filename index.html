@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>윤이의 돌잔치에 초대합니다</title>
+<meta name="description" content="2027년 1월 30일 토요일 오후 5시, 호텔아리나 밀양에서 열리는 예윤이의 첫 생일 잔치에 초대합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="윤이의 돌잔치에 초대합니다">
+<meta property="og:description" content="2027.01.30 SAT PM 5:00 · 호텔아리나 밀양에서 열리는 예윤이의 첫 생일 잔치에 초대합니다.">
+<meta property="og:url" content="https://niceeun0.github.io/yoon-doljanchi/">
+<meta property="og:image" content="https://niceeun0.github.io/yoon-doljanchi/images/holdinghands.jpg">
+<meta property="og:image:width" content="864">
+<meta property="og:image:height" content="1152">
+<meta property="og:site_name" content="예윤이의 첫 번째 생일">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f8f6f4;
+    --text: #2e2a27;
+    --text-sub: #736b63;
+    --accent: #c47d6b;
+    --accent-soft: #f7ece8;
+    --sage: #7e8f7b;
+    --border: #ece7e1;
+    --shadow: 0 8px 26px rgba(46, 42, 39, 0.045);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Intro petal canvas */
+  #petalCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 0 20px calc(56px + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Entry animations */
+  @keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes archReveal {
+    from { opacity: 0; transform: scale(0.94) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes marqueeSlide {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .hero-enter {
+    opacity: 0;
+    animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-enter.d1 { animation-delay: 0.1s; }
+  .hero-enter.d2 { animation: archReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+  .hero-enter.d3 { animation-delay: 0.55s; }
+  .hero-enter.d4 { animation-delay: 0.75s; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 26px;
+    text-align: center;
+  }
+  .arch-curve {
+    width: 280px;
+    height: 76px;
+    margin: 0 auto -20px;
+    display: block;
+    overflow: visible;
+  }
+  .arch-curve text {
+    fill: var(--text-sub);
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-frame-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+  }
+  .arch-photo {
+    width: 244px;
+    height: 320px;
+    border-radius: 999px 999px 12px 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    flex-shrink: 0;
+  }
+  .arch-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .vertical-date {
+    writing-mode: vertical-rl;
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--text-sub);
+    user-select: none;
+  }
+
+  .hero-meta {
+    margin: 26px auto 0;
+    max-width: 300px;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    padding: 16px 8px;
+  }
+  .baby-name {
+    font-family: "Hahmlet", serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-indent: 0.25em;
+    margin-bottom: 6px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .hero-venue {
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .parents-line {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 12.5px;
+    color: var(--text-sub);
+    padding: 0 4px;
+  }
+
+  /* Marquee banner */
+  .marquee-wrap {
+    margin: 26px -20px 0;
+    padding: 10px 0;
+    background: var(--accent-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marqueeSlide 18s linear infinite;
+  }
+  .marquee-item {
+    font-family: "Hahmlet", serif;
+    font-size: 13px;
+    color: var(--accent);
+    padding-right: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Sections */
+  section {
+    margin-top: 44px;
+    text-align: center;
+  }
+  .sec-kicker {
+    font-family: "Bodoni Moda", serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: "Hahmlet", serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: var(--text);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .poem {
+    font-family: "Hahmlet", serif;
+    font-size: 14.5px;
+    line-height: 2.05;
+    color: var(--text);
+    white-space: pre-line;
+  }
+
+  /* Calendar */
+  .cal-info {
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .cal-place {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+  }
+  .cal-month {
+    font-family: "Hahmlet", serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .cal-table th {
+    font-weight: 500;
+    color: var(--text-sub);
+    padding: 6px 0 10px;
+    font-size: 12px;
+  }
+  .cal-table th:first-child,
+  .cal-table td:first-child { color: var(--accent); }
+  .cal-table td {
+    padding: 8px 0;
+    text-align: center;
+    position: relative;
+  }
+  .cal-day-target {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .cal-time-tag {
+    display: block;
+    font-size: 10px;
+    color: var(--accent);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .dday-badge {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Timeline */
+  .timeline {
+    text-align: left;
+    position: relative;
+    padding-left: 22px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 20px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible .tl-item { opacity: 1; transform: translateX(0); }
+  .reveal.visible .tl-item:nth-child(1) { transition-delay: 0.1s; }
+  .reveal.visible .tl-item:nth-child(2) { transition-delay: 0.25s; }
+  .reveal.visible .tl-item:nth-child(3) { transition-delay: 0.4s; }
+  .reveal.visible .tl-item:nth-child(4) { transition-delay: 0.55s; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: -20px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+  }
+  .tl-date {
+    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .tl-text {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  /* Gallery Carousel + Grid */
+  .carousel-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    box-shadow: var(--shadow);
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: pan-y;
+  }
+  .carousel-slide {
+    min-width: 100%;
+    aspect-ratio: 3 / 4;
+    cursor: pointer;
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(46, 42, 39, 0.45);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-prev { left: 10px; }
+  .carousel-next { right: 10px; }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .carousel-dot.active {
+    width: 18px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  /* Map */
+  .place-box { text-align: left; }
+  .place-name {
+    font-family: "Hahmlet", serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .place-addr {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .place-tel {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 14px;
+  }
+  .map-frame {
+    width: 100%;
+    height: 240px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    display: block;
+  }
+  .map-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-outline {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Accordion / Account */
+  .accordion-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .accordion-body {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    font-size: 13.5px;
+    color: var(--text-sub);
+    text-align: left;
+  }
+  .accordion-body.open { display: block; }
+
+  /* Footer & Edit */
+  .closing {
+    margin-top: 44px;
+    font-family: "Hahmlet", serif;
+    font-size: 15px;
+    color: var(--text-sub);
+  }
+  .edit-bar {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .edit-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    font-size: 12.5px;
+    text-decoration: none;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 13, 12, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 999;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="arch-curve hero-enter d1" viewBox="0 0 280 80" aria-hidden="true">
+      <defs>
+        <path id="curvePath" d="M 18,74 A 122,122 0 0,1 262,74" />
+      </defs>
+      <text text-anchor="middle">
+        <textPath href="#curvePath" startOffset="50%">윤이의 돌잔치에 초대합니다.</textPath>
+      </text>
+    </svg>
+
+    <div class="hero-frame-row hero-enter d2">
+      <div class="arch-photo">
+        <img src="images/holdinghands.jpg" alt="윤이 돌사진">
+      </div>
+      <div class="vertical-date">2027.01.30 SAT PM 5:00</div>
+    </div>
+
+    <div class="hero-meta hero-enter d3">
+      <div class="baby-name">예 윤</div>
+      <div class="hero-sub">🎂 첫 생일 초대합니다 🎂</div>
+      <div class="hero-venue">호텔아리나 밀양</div>
+    </div>
+
+    <div class="parents-line hero-enter d4">
+      <span>아빠 예동희</span>
+      <span>엄마 윤인선</span>
+    </div>
+
+    <div class="marquee-wrap hero-enter d4" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="marquee-item">🎂 윤이의 첫 생일을 함께 축하해주세요 ♥</span>
+        <span class="marquee-item">2027.01.30 SAT PM 5:00 호텔아리나 밀양 ♥</span>
+        <span class="marquee-item">🎂 윤이의 첫 생일을 함께 축하해주세요 ♥</span>
+        <span class="marquee-item">2027.01.30 SAT PM 5:00 호텔아리나 밀양 ♥</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="reveal">
+    <div class="sec-kicker">Invitation</div>
+    <h2 class="sec-title">윤이의 첫 생일을 축하해주세요 💕</h2>
+    <div class="card">
+      <p class="poem">부모라는 이름으로 윤이를 만난 지 벌써 1년,
+윤이가 삶의 첫걸음을 내딛는 자리에
+소중한 분들을 함께 모시고자 합니다.
+
+윤이가 사랑 넘치는 아이로 자랄 수 있도록
+귀한 걸음 하셔서 따뜻한 마음과
+축복을 나누어 주시길 바랍니다.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-kicker">Date &amp; Time</div>
+    <h2 class="sec-title">돌잔치 안내</h2>
+    <div class="card">
+      <div class="cal-info">2027년 1월 30일 토요일 오후 5시</div>
+      <div class="cal-place">호텔아리나 (경남 밀양시 삼문강변로 82)</div>
+
+      <div class="cal-month">2027년 1월</div>
+      <table class="cal-table" aria-label="2027년 1월 달력">
+        <thead>
+          <tr>
+            <th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+          <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+          <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+          <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+          <tr>
+            <td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td>
+            <td><span class="cal-day-target">30</span><span class="cal-time-tag">오후 5시</span></td>
+          </tr>
+          <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="dday-badge" id="ddayBadge">D-Day 계산 중</div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-kicker">Timeline</div>
+    <h2 class="sec-title">윤이의 성장 기록</h2>
+    <div class="card">
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">2026.02.12 · 세상에 나온 날</div>
+          <div class="tl-text">작고 소중한 예윤이가 우리 곁에 온 기적 같은 날</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">2026.05.22 · 100일</div>
+          <div class="tl-text">무럭무럭 자라 예쁜 미소를 보여주기 시작한 날</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">2026.08.30 · 200일</div>
+          <div class="tl-text">호기심 가득한 눈으로 세상을 바라보던 날</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <div class="tl-date">2027.01.30 · 첫 번째 생일 잔치</div>
+          <div class="tl-text">소중한 분들과 함께하는 예윤이의 첫 돌, 오셔서 축하해주세요 :)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-kicker">Gallery</div>
+    <h2 class="sec-title">윤이의 순간들</h2>
+    <div class="carousel-wrap" id="carouselWrap">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide" data-src="images/moonjar.jpg"><img src="images/moonjar.jpg" alt="윤이 달항아리 돌사진"></div>
+        <div class="carousel-slide" data-src="images/redhanbok.jpg"><img loading="lazy" decoding="async" src="images/redhanbok.jpg" alt="윤이 레드 한복 돌사진"></div>
+        <div class="carousel-slide" data-src="images/holdinghands.jpg"><img loading="lazy" decoding="async" src="images/holdinghands.jpg" alt="윤이 양손 잡고 웃는 돌사진"></div>
+        <div class="carousel-slide" data-src="images/pinkdangui.jpg"><img loading="lazy" decoding="async" src="images/pinkdangui.jpg" alt="윤이 핑크 당의 돌사진"></div>
+        <div class="carousel-slide" data-src="images/hanok.jpg"><img loading="lazy" decoding="async" src="images/hanok.jpg" alt="윤이 한옥 조바위 한복"></div>
+        <div class="carousel-slide" data-src="images/christmas.jpg"><img loading="lazy" decoding="async" src="images/christmas.jpg" alt="윤이 크리스마스 화보"></div>
+      </div>
+      <button class="carousel-nav carousel-prev" type="button" id="prevBtn" aria-label="이전 사진">‹</button>
+      <button class="carousel-nav carousel-next" type="button" id="nextBtn" aria-label="다음 사진">›</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-kicker">Location</div>
+    <h2 class="sec-title">오시는 길</h2>
+    <div class="card place-box">
+      <div class="place-name">호텔아리나</div>
+      <div class="place-addr">경상남도 밀양시 삼문강변로 82</div>
+      <a class="place-tel" href="tel:055-350-7000">📞 055-350-7000</a>
+      <div class="map-actions">
+        <a class="btn-outline" href="https://m.map.naver.com/search2/search.naver?query=%ED%98%B8%ED%85%94%EC%95%84%EB%A6%AC%EB%82%98%20%EB%B0%80%EC%96%91" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+        <a class="btn-outline" href="https://map.kakao.com/link/search/%ED%98%B8%ED%85%94%EC%95%84%EB%A6%AC%EB%82%98%20%EB%B0%80%EC%96%91" target="_blank" rel="noopener noreferrer">카카오맵</a>
+        <a class="btn-outline" href="https://maps.google.com/?cid=15602222177010788976&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer">구글 지도</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="sec-kicker">Heart</div>
+    <h2 class="sec-title">마음 전하실 곳</h2>
+    <div class="card">
+      <p style="font-size:13.5px; color:var(--text-sub); margin-bottom:14px;">
+        멀리서도 축하의 마음을 전하고 싶으신 분들을 위해 안내드립니다. 따뜻한 마음에 깊이 감사드립니다.
+      </p>
+      <button class="accordion-btn" type="button" id="accBtn">
+        <span>계좌번호 안내 보기</span>
+        <span id="accArrow">▾</span>
+      </button>
+      <div class="accordion-body" id="accBody">
+        계좌번호는 추후 별도로 안내드리겠습니다. 귀한 걸음 해 주시는 것만으로도 큰 축복입니다.
+      </div>
+    </div>
+  </section>
+
+  <p class="closing reveal">꼭 오셔서 윤이의 첫 생일을 함께 축하해주세요 :)</p>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" type="button" id="lbClose" aria-label="닫기">×</button>
+  <img id="lbImg" src="" alt="확대 사진">
+</div>
+
+<script>
+  // 1. D-day calculation & Marquee text update
+  (function() {
+    const target = new Date(2027, 0, 30);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+    const el = document.getElementById("ddayBadge");
+    let label = "";
+    if (diff > 0) label = "윤이 돌잔치까지 D-" + diff;
+    else if (diff === 0) label = "오늘이 윤이의 첫 생일이에요! 🎉";
+    else label = "윤이의 첫 생일로부터 " + Math.abs(diff) + "일 지났어요";
+    el.textContent = label;
+
+    const marquee = document.getElementById("marqueeTrack");
+    if (marquee && diff >= 0) {
+      const msg = "🎂 " + label + " · 2027.01.30 SAT PM 5:00 호텔아리나 밀양 ♥";
+      marquee.innerHTML = Array(4).fill('<span class="marquee-item">' + msg + '</span>').join("");
+    }
+  })();
+
+  // 2. Scroll Reveal (IntersectionObserver)
+  (function() {
+    const targets = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach(t => t.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -30px 0px" });
+    targets.forEach(t => io.observe(t));
+  })();
+
+  // 3. Soft falling petals on entry
+  (function() {
+    const canvas = document.getElementById("petalCanvas");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const colors = ["rgba(196,125,107,0.35)", "rgba(232,190,178,0.45)", "rgba(126,143,123,0.28)"];
+    const petals = Array.from({ length: 18 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * -h,
+      r: 4 + Math.random() * 5,
+      vy: 0.7 + Math.random() * 1.1,
+      vx: -0.4 + Math.random() * 0.8,
+      rot: Math.random() * Math.PI * 2,
+      vr: -0.02 + Math.random() * 0.04,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  // 4. Gallery Carousel + Swipe + Lightbox
+  (function() {
+    const track = document.getElementById("carouselTrack");
+    const slides = track.querySelectorAll(".carousel-slide");
+    const dotsWrap = document.getElementById("carouselDots");
+    let idx = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", (i + 1) + "번 사진");
+      dot.addEventListener("click", () => go(i));
+      dotsWrap.appendChild(dot);
+    });
+
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      track.style.transform = "translateX(-" + (idx * 100) + "%)";
+      dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => go(idx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => go(idx + 1));
+
+    let startX = 0;
+    track.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? idx + 1 : idx - 1);
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    slides.forEach(s => {
+      s.addEventListener("click", () => {
+        lbImg.src = s.dataset.src;
+        lb.classList.add("open");
+      });
+    });
+    document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+  })();
+
+  // 5. Accordion
+  (function() {
+    const accBtn = document.getElementById("accBtn");
+    const accBody = document.getElementById("accBody");
+    const accArrow = document.getElementById("accArrow");
+    accBtn.addEventListener("click", () => {
+      const open = accBody.classList.toggle("open");
+      accArrow.textContent = open ? "▴" : "▾";
+    });
+  })();
+</script>
+</body>
+</html>
