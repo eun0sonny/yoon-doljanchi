@@ -575,12 +575,13 @@
   .lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(15, 13, 12, 0.94);
+    background: rgba(15, 13, 12, 0.97);
     display: none;
     z-index: 999;
     overscroll-behavior: contain;
   }
   .lightbox.open { display: block; }
+  html.lb-open, body.lb-open { overflow: hidden; }
   .lightbox-track {
     display: flex;
     width: 100%;
@@ -1034,7 +1035,8 @@
       lbIdx = i;
       lb.classList.add("open");
       lbOpen = true;
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("lb-open");
+      document.documentElement.classList.add("lb-open");
       setCounter(i);
       ensureLoaded(i);
       programmatic = 1;
@@ -1047,7 +1049,8 @@
     function closeLb() {
       lb.classList.remove("open");
       lbOpen = false;
-      document.body.style.overflow = "";
+      document.body.classList.remove("lb-open");
+      document.documentElement.classList.remove("lb-open");
     }
 
     function step(delta) {
