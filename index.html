@@ -97,13 +97,13 @@
 
   /* Hero */
   .hero {
-    padding: 36px 0 26px;
+    padding: 28px 0 26px;
     text-align: center;
   }
   .arch-curve {
     width: 280px;
-    height: 76px;
-    margin: 0 auto -20px;
+    height: 114px;
+    margin: 0 auto -22px;
     display: block;
     overflow: visible;
   }
@@ -138,17 +138,17 @@
     object-position: center 20%;
     display: block;
   }
-  .vertical-date {
-    writing-mode: vertical-rl;
+  .hero-date-below {
+    margin-top: 18px;
     font-family: "Bodoni Moda", "Hahmlet", serif;
-    font-size: 12px;
-    letter-spacing: 0.22em;
+    font-size: 13px;
+    letter-spacing: 0.2em;
     color: var(--text-sub);
     user-select: none;
   }
 
   .hero-meta {
-    margin: 26px auto 0;
+    margin: 18px auto 0;
     max-width: 300px;
     border-top: 1px solid var(--text);
     border-bottom: 1px solid var(--text);
@@ -561,9 +561,9 @@
 
 <div class="wrap">
   <header class="hero">
-    <svg class="arch-curve hero-enter d1" viewBox="0 0 280 80" aria-hidden="true">
+    <svg class="arch-curve hero-enter d1" viewBox="0 0 280 120" aria-hidden="true">
       <defs>
-        <path id="curvePath" d="M 18,74 A 122,122 0 0,1 262,74" />
+        <path id="curvePath" d="M 20,108 A 120,82 0 0,1 260,108" />
       </defs>
       <text text-anchor="middle">
         <textPath href="#curvePath" startOffset="50%">윤이의 돌잔치에 초대합니다.</textPath>
@@ -574,8 +574,8 @@
       <div class="arch-photo">
         <img src="images/holdinghands.jpg" alt="윤이 돌사진">
       </div>
-      <div class="vertical-date">2027.01.30 SAT PM 5:00</div>
     </div>
+    <div class="hero-date-below hero-enter d2">2027.01.30 SAT PM 5:00</div>
 
     <div class="hero-meta hero-enter d3">
       <div class="baby-name">예 윤</div>
