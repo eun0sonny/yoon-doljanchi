@@ -511,6 +511,50 @@
     text-align: center;
     word-break: keep-all;
   }
+  .share-bar {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-kakao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 280px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #FEE500;
+    color: #3C1E1E;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+  .btn-kakao:active { transform: scale(0.98); }
+  .btn-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 280px;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btn-copy:active { transform: scale(0.98); }
   .edit-bar {
     margin-top: 24px;
     display: flex;
@@ -727,6 +771,16 @@
 
   <p class="closing reveal">꼭 오셔서 윤이의 첫 생일을 함께 축하해주세요 :)</p>
 
+  <div class="share-bar reveal">
+    <button class="btn-kakao" type="button" id="kakaoShareBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.88 5.31 4.72 6.72-.21.77-.76 2.79-.87 3.22-.14.54.2.53.42.39.17-.11 2.74-1.86 3.85-2.61.61.09 1.24.13 1.88.13 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+      </svg>
+      카카오톡으로 공유하기
+    </button>
+    <button class="btn-copy" type="button" id="copyLinkBtn">🔗 초대장 링크 복사하기</button>
+  </div>
+
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -872,6 +926,71 @@
     accBtn.addEventListener("click", () => {
       const open = accBody.classList.toggle("open");
       accArrow.textContent = open ? "▴" : "▾";
+    });
+  })();
+</script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+  // 6. Kakao Share & Copy Link
+  (function() {
+    const shareUrl = "https://eun0sonny.github.io/yoon-doljanchi/";
+    const kakaoBtn = document.getElementById("kakaoShareBtn");
+    const copyBtn = document.getElementById("copyLinkBtn");
+
+    if (window.Kakao && !window.Kakao.isInitialized()) {
+      window.Kakao.init("0863c1a0da305f0b37dfb582735875d0");
+    }
+
+    kakaoBtn.addEventListener("click", () => {
+      if (window.Kakao && window.Kakao.isInitialized()) {
+        window.Kakao.Share.sendDefault({
+          objectType: "feed",
+          content: {
+            title: "예윤이의 첫 번째 생일에 초대합니다",
+            description: "2027년 1월 30일(토) 오후 5시\n호텔아리나 밀양",
+            imageUrl: shareUrl + "images/holdinghands.jpg",
+            imageWidth: 864,
+            imageHeight: 1152,
+            link: {
+              mobileWebUrl: shareUrl,
+              webUrl: shareUrl
+            }
+          },
+          buttons: [
+            {
+              title: "초대장 보기",
+              link: {
+                mobileWebUrl: shareUrl,
+                webUrl: shareUrl
+              }
+            }
+          ]
+        });
+      } else if (navigator.share) {
+        navigator.share({
+          title: "예윤이의 첫 번째 생일에 초대합니다",
+          text: "2027.01.30 SAT PM 5:00 · 호텔아리나 밀양",
+          url: shareUrl
+        });
+      } else {
+        copyBtn.click();
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = "✅ 링크가 복사되었어요!";
+      setTimeout(() => { copyBtn.textContent = orig; }, 2200);
     });
   })();
 </script>
