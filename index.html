@@ -687,10 +687,53 @@
     pointer-events: none;
     z-index: 3;
   }
+
+  /* BGM floating button */
+  .bgm-btn {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    right: 14px;
+    z-index: 90;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(90, 58, 45, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .bgm-btn:active { transform: scale(0.96); }
+  .bgm-icon {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .bgm-btn.playing .bgm-icon {
+    animation: bgmSpin 3.6s linear infinite;
+  }
+  @keyframes bgmSpin {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+  }
 </style>
 </head>
 <body>
 <canvas id="petalCanvas" aria-hidden="true"></canvas>
+<audio id="bgmAudio" src="audio/bgm.mp3" loop preload="auto"></audio>
+<button class="bgm-btn" id="bgmBtn" type="button" aria-label="배경음악 켜기/끄기">
+  <span class="bgm-icon" id="bgmIcon">♪</span>
+  <span id="bgmLabel">BGM OFF</span>
+</button>
 
 <div class="wrap">
   <header class="hero">
@@ -1254,6 +1297,66 @@
       copyBtn.textContent = "✅ 링크가 복사되었어요!";
       setTimeout(() => { copyBtn.textContent = orig; }, 2200);
     });
+  })();
+
+  // BGM Player (autoplay with first-gesture fallback)
+  (function() {
+    const audio = document.getElementById("bgmAudio");
+    const btn = document.getElementById("bgmBtn");
+    const label = document.getElementById("bgmLabel");
+    if (!audio || !btn) return;
+    audio.volume = 0.55;
+    let userPaused = false;
+
+    function updateUI(playing) {
+      btn.classList.toggle("playing", playing);
+      label.textContent = playing ? "BGM ON" : "BGM OFF";
+    }
+
+    async function tryPlay() {
+      if (userPaused || !audio.paused) return;
+      try {
+        await audio.play();
+        updateUI(true);
+        removeGestureListeners();
+      } catch (e) {
+        updateUI(false);
+      }
+    }
+
+    function onFirstGesture(e) {
+      if (btn.contains(e.target)) return;
+      tryPlay();
+    }
+
+    function removeGestureListeners() {
+      document.removeEventListener("touchstart", onFirstGesture);
+      document.removeEventListener("click", onFirstGesture);
+      window.removeEventListener("scroll", onFirstGesture);
+    }
+
+    btn.addEventListener("click", async () => {
+      if (audio.paused) {
+        userPaused = false;
+        try {
+          await audio.play();
+          updateUI(true);
+          removeGestureListeners();
+        } catch (e) {
+          updateUI(false);
+        }
+      } else {
+        userPaused = true;
+        audio.pause();
+        updateUI(false);
+        removeGestureListeners();
+      }
+    });
+
+    document.addEventListener("touchstart", onFirstGesture, { passive: true });
+    document.addEventListener("click", onFirstGesture);
+    window.addEventListener("scroll", onFirstGesture, { passive: true });
+    tryPlay();
   })();
 </script>
 </body>
