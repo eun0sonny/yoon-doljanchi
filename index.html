@@ -931,23 +931,6 @@
     </div>
   </section>
 
-  <section class="reveal">
-    <div class="sec-kicker">Heart</div>
-    <h2 class="sec-title">마음 전하실 곳</h2>
-    <div class="card">
-      <p style="font-size:13.5px; color:var(--text-sub); margin-bottom:14px;">
-        멀리서도 축하의 마음을 전하고 싶으신 분들을 위해 안내드립니다. 따뜻한 마음에 깊이 감사드립니다.
-      </p>
-      <button class="accordion-btn" type="button" id="accBtn">
-        <span>계좌번호 안내 보기</span>
-        <span id="accArrow">▾</span>
-      </button>
-      <div class="accordion-body" id="accBody">
-        계좌번호는 추후 별도로 안내드리겠습니다. 귀한 걸음 해 주시는 것만으로도 큰 축복입니다.
-      </div>
-    </div>
-  </section>
-
   <p class="closing reveal">꼭 오셔서 윤이의 첫 생일을 함께 축하해주세요 :)</p>
 
   <div class="share-bar reveal">
@@ -1234,16 +1217,6 @@
     });
   })();
 
-  // 5. Accordion
-  (function() {
-    const accBtn = document.getElementById("accBtn");
-    const accBody = document.getElementById("accBody");
-    const accArrow = document.getElementById("accArrow");
-    accBtn.addEventListener("click", () => {
-      const open = accBody.classList.toggle("open");
-      accArrow.textContent = open ? "▴" : "▾";
-    });
-  })();
 </script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 <script>
